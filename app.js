@@ -157,7 +157,7 @@
         "",
         f.message.value.trim()
       ].filter(function (l) { return l !== null; }).join("\n");
-      window.location.href = "mailto:nema@berkeley.edu?subject=" + encodeURIComponent("Link Local inquiry from " + f.name.value.trim()) + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:nema@linklocalsigns.com?subject=" + encodeURIComponent("Link Local inquiry from " + f.name.value.trim()) + "&body=" + encodeURIComponent(body);
       note.textContent = "Your email app should open with the message ready to send.";
     });
   }
