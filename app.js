@@ -140,17 +140,50 @@
   var note = document.getElementById("form-note");
   if (form) {
     var button = form.querySelector('button[type="submit"]');
+    var f = form.elements;
+    var intro = note.textContent;
+    var warned = false;
+    var existing = document.getElementById("f-existing");
+    var otherManager = document.getElementById("f-manager-other-field");
+    var required = [f.name, f.email, f.phone, f.interest];
+
+    function filled(el) {
+      var v = el.value.trim();
+      if (el.type === "email") return /^\S+@\S+\.\S+$/.test(v);
+      if (el.type === "tel") return v.replace(/\D/g, "").length >= 10;
+      return v !== "";
+    }
+    function chosen(select) {
+      return select.value ? select.options[select.selectedIndex].text : "";
+    }
+    function hasBillboard() {
+      return f.interest.value === "sell" || f.interest.value === "manage";
+    }
+    // Show the billboard questions only when they apply, and keep Send grey until the starred fields are done
+    function refresh() {
+      existing.hidden = !hasBillboard();
+      otherManager.hidden = f.manager.value !== "other";
+      required.forEach(function (el) { if (filled(el)) el.classList.remove("bad"); });
+      var ready = required.every(filled);
+      button.setAttribute("aria-disabled", String(!ready));
+      if (ready && warned) { note.textContent = intro; warned = false; }
+    }
+    form.addEventListener("input", refresh);
+    form.addEventListener("change", refresh);
+    window.addEventListener("pageshow", refresh); // browsers can restore typed values on Back
+    refresh();
+
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var f = form.elements;
       var bad = false;
-      [f.name, f.email].forEach(function (el) {
-        var ok = el.value.trim() && (el.type !== "email" || /^\S+@\S+\.\S+$/.test(el.value.trim()));
+      required.forEach(function (el) {
+        var ok = filled(el);
         el.classList.toggle("bad", !ok);
         if (!ok) bad = true;
       });
       if (bad) {
-        note.textContent = "Please add your name and a valid email.";
+        note.textContent = "Please fill in the starred fields, with a valid email and a 10-digit phone number.";
+        warned = true;
         return;
       }
       var data = {
@@ -159,9 +192,14 @@
         from_name: "Link Local website",
         name: f.name.value.trim(),
         email: f.email.value.trim(), // Web3Forms uses this as the reply-to address
-        "Interested in": f.interest.value
+        phone: f.phone.value.trim(),
+        "Interested in": chosen(f.interest)
       };
-      if (f.phone.value.trim()) data.phone = f.phone.value.trim();
+      if (hasBillboard()) {
+        var manager = f.manager.value === "other" ? f.managerOther.value.trim() || "Someone else" : chosen(f.manager);
+        if (manager) data["Current manager"] = manager;
+        if (f.size.value.trim()) data["Billboard size"] = f.size.value.trim();
+      }
       if (f.property.value.trim()) data["Property"] = f.property.value.trim();
       if (f.message.value.trim()) data.message = f.message.value.trim();
       if (f.botcheck.checked) data.botcheck = true; // hidden box only spam robots tick
@@ -181,6 +219,7 @@
           note.textContent = "Thanks, your message was sent. I'll reply personally.";
           note.classList.add("sent");
           form.reset();
+          refresh();
         })
         .catch(function () {
           // Keep what they typed, and give them another way through

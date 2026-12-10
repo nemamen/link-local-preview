@@ -181,12 +181,14 @@ input, select, textarea {
   padding: 12px 14px; border: 1.5px solid #c9c3b4; border-radius: 9px; background: #fff;
 }
 input:focus, select:focus, textarea:focus { outline: 3px solid rgba(26,115,232,.35); border-color: var(--focus); }
-input.bad { border-color: #c62828; }
+input.bad, select.bad { border-color: #c62828; }
+label.req::after { content: " *"; color: #c62828; }
 .form-note { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
 .form-note.sent { color: #1b6e3c; font-weight: 600; }
 .form-note.failed { color: #c62828; font-weight: 600; }
 .form input.hp { display: none; }
 .btn:disabled { opacity: .6; cursor: default; transform: none; }
+.btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover { background: #dcd9d0; color: #6f6b60; cursor: not-allowed; transform: none; }
 
 /* Footer */
 .site-footer { background: #0a131f; color: rgba(255,255,255,.7); font-size: 14.5px; padding: 32px 0; }

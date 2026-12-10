@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=f60d8a01">
+  <link rel="stylesheet" href="styles.css?v=e8ec3b89">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -198,27 +198,49 @@
 
         <form class="form" id="contact-form" novalidate>
           <div class="field">
-            <label for="f-name">Your name</label>
+            <label class="req" for="f-name">Your name</label>
             <input id="f-name" name="name" autocomplete="name" required>
           </div>
           <div class="field two">
             <div>
-              <label for="f-email">Email</label>
+              <label class="req" for="f-email">Email</label>
               <input id="f-email" name="email" type="email" autocomplete="email" required>
             </div>
             <div>
-              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+              <label class="req" for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
             </div>
           </div>
           <div class="field">
-            <label for="f-interest">I'm interested in</label>
-            <select id="f-interest" name="interest">
-              <option>Selling my billboard structure and lease</option>
-              <option>Having an existing billboard managed</option>
-              <option>Building a billboard on my property</option>
-              <option>Something else</option>
+            <label class="req" for="f-interest">I'm interested in</label>
+            <select id="f-interest" name="interest" required>
+              <option value="">Choose one</option>
+              <option value="sell">Selling my billboard structure and lease</option>
+              <option value="manage">Having an existing billboard managed</option>
+              <option value="build">Building a billboard on my property</option>
+              <option value="other">Something else</option>
             </select>
+          </div>
+          <div id="f-existing" hidden>
+            <div class="field">
+              <label for="f-manager">Who currently manages your billboard?</label>
+              <select id="f-manager" name="manager">
+                <option value="">Choose one</option>
+                <option>No one / self-managed</option>
+                <option>Outfront</option>
+                <option>Clear Channel</option>
+                <option>Lamar</option>
+                <option value="other">Someone else</option>
+              </select>
+            </div>
+            <div class="field" id="f-manager-other-field" hidden>
+              <label for="f-manager-other">Who manages it?</label>
+              <input id="f-manager-other" name="managerOther">
+            </div>
+            <div class="field">
+              <label for="f-size">Billboard size</label>
+              <input id="f-size" name="size" placeholder="e.g. 14 x 48 ft">
+            </div>
           </div>
           <div class="field">
             <label for="f-property">Property address or city</label>
@@ -229,7 +251,7 @@
             <textarea id="f-message" name="message" rows="4"></textarea>
           </div>
           <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Send message</button>
+          <button class="btn" type="submit" aria-disabled="true">Send message</button>
           <p class="form-note" id="form-note" role="status">Your message comes straight to me.</p>
         </form>
       </div>
@@ -249,7 +271,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script src="projects.js?v=60cd3f6e"></script>
-  <script src="app.js?v=7894ed54"></script>
+  <script src="app.js?v=f98f99ba"></script>
   <script src="advertisers.js?v=ea935e46"></script>
 </body>
 </html>
