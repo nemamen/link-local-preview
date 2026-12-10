@@ -88,7 +88,7 @@ p { margin: 0 0 1em; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 56px; }
 .card:target { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber); }
 .card-cta { margin-top: 12px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+.card { background: var(--card); border: 2px solid var(--amber); border-radius: var(--radius); padding: 32px; }
 .card h3 { font-size: 24px; margin-bottom: 12px; }
 .card p { color: var(--muted); }
 .ticks { list-style: none; margin: 20px 0 0; padding: 0; }
