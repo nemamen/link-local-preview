@@ -8,7 +8,7 @@
   var ads = [
     // Our clients
     { name: "Anthropic", file: "anthropic.svg", client: true },
-    { name: "SpaceX", file: "spacex.svg", client: true },
+    { name: "Gemini", file: "gemini.svg", client: true },
     { name: "Canva", file: "canva.svg", client: true },
     { name: "OpenAI", file: "openai.svg", client: true },
     { name: "DigitalOcean", file: "digitalocean.svg", client: true },

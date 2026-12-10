@@ -85,7 +85,9 @@ p { margin: 0 0 1em; }
 .section h2 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 14px; }
 .section-lead { font-size: 18px; color: var(--muted); max-width: 40em; margin-bottom: 40px; }
 
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 56px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 56px; }
+.card:target { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber); }
+.card-cta { margin-top: 12px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
 .card h3 { font-size: 24px; margin-bottom: 12px; }
 .card p { color: var(--muted); }
@@ -231,7 +233,3 @@ input.bad { border-color: #c62828; }
   html { scroll-behavior: auto; }
   .btn, .pin svg { transition: none; }
 }
-
-/* Cash Out section */
-.cashout .cards { margin-bottom: 28px; }
-.cashout-ask { max-width: 46em; margin: 0 0 24px; color: var(--muted); }
