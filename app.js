@@ -131,10 +131,15 @@
     show("all");
   }
 
-  // Contact form: composes an email (no server needed)
+  // Contact form: sends through Web3Forms, which emails each message to the site owner.
+  // The access key is meant to be public; it can only deliver to the address it was made for.
+  var FORM_KEY = "c89c7509-1e8d-489d-b993-14d494b788c1";
+  var TO = "nema@linklocalsigns.com";
+  var PHONE = "(510) 812-3631";
   var form = document.getElementById("contact-form");
   var note = document.getElementById("form-note");
   if (form) {
+    var button = form.querySelector('button[type="submit"]');
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var f = form.elements;
@@ -148,17 +153,44 @@
         note.textContent = "Please add your name and a valid email.";
         return;
       }
-      var body = [
-        "Name: " + f.name.value.trim(),
-        "Email: " + f.email.value.trim(),
-        f.phone.value.trim() ? "Phone: " + f.phone.value.trim() : null,
-        "Interested in: " + f.interest.value,
-        f.property.value.trim() ? "Property: " + f.property.value.trim() : null,
-        "",
-        f.message.value.trim()
-      ].filter(function (l) { return l !== null; }).join("\n");
-      window.location.href = "mailto:nema@linklocalsigns.com?subject=" + encodeURIComponent("Link Local inquiry from " + f.name.value.trim()) + "&body=" + encodeURIComponent(body);
-      note.textContent = "Your email app should open with the message ready to send.";
+      var data = {
+        access_key: FORM_KEY,
+        subject: "Link Local inquiry from " + f.name.value.trim(),
+        from_name: "Link Local website",
+        name: f.name.value.trim(),
+        email: f.email.value.trim(), // Web3Forms uses this as the reply-to address
+        "Interested in": f.interest.value
+      };
+      if (f.phone.value.trim()) data.phone = f.phone.value.trim();
+      if (f.property.value.trim()) data["Property"] = f.property.value.trim();
+      if (f.message.value.trim()) data.message = f.message.value.trim();
+      if (f.botcheck.checked) data.botcheck = true; // hidden box only spam robots tick
+
+      var label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Sending…";
+      note.classList.remove("sent", "failed");
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.success) throw new Error(res.message);
+          note.textContent = "Thanks, your message was sent. I'll reply personally.";
+          note.classList.add("sent");
+          form.reset();
+        })
+        .catch(function () {
+          // Keep what they typed, and give them another way through
+          note.textContent = "Sorry, that didn't send. Please email " + TO + " or call " + PHONE + ".";
+          note.classList.add("failed");
+        })
+        .then(function () {
+          button.disabled = false;
+          button.textContent = label;
+        });
     });
   }
 })();
