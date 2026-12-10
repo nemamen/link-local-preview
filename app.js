@@ -143,8 +143,6 @@
     var f = form.elements;
     var intro = note.textContent;
     var warned = false;
-    var existing = document.getElementById("f-existing");
-    var otherManager = document.getElementById("f-manager-other-field");
     var required = [f.name, f.email, f.phone, f.interest];
 
     function filled(el) {
@@ -153,16 +151,8 @@
       if (el.type === "tel") return v.replace(/\D/g, "").length >= 10;
       return v !== "";
     }
-    function chosen(select) {
-      return select.value ? select.options[select.selectedIndex].text : "";
-    }
-    function hasBillboard() {
-      return f.interest.value === "sell" || f.interest.value === "manage";
-    }
-    // Show the billboard questions only when they apply, and keep Send grey until the starred fields are done
+    // Keep Send grey until the starred fields are done
     function refresh() {
-      existing.hidden = !hasBillboard();
-      otherManager.hidden = f.manager.value !== "other";
       required.forEach(function (el) { if (filled(el)) el.classList.remove("bad"); });
       var ready = required.every(filled);
       button.setAttribute("aria-disabled", String(!ready));
@@ -193,13 +183,8 @@
         name: f.name.value.trim(),
         email: f.email.value.trim(), // Web3Forms uses this as the reply-to address
         phone: f.phone.value.trim(),
-        "Interested in": chosen(f.interest)
+        "Interested in": f.interest.options[f.interest.selectedIndex].text
       };
-      if (hasBillboard()) {
-        var manager = f.manager.value === "other" ? f.managerOther.value.trim() || "Someone else" : chosen(f.manager);
-        if (manager) data["Current manager"] = manager;
-        if (f.size.value.trim()) data["Billboard size"] = f.size.value.trim();
-      }
       if (f.property.value.trim()) data["Property"] = f.property.value.trim();
       if (f.message.value.trim()) data.message = f.message.value.trim();
       if (f.botcheck.checked) data.botcheck = true; // hidden box only spam robots tick
