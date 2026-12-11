@@ -149,6 +149,7 @@
       var link = document.createElement("a");
       link.href = p.href;
       link.textContent = p.text;
+      link.className = "phone-number";
       showPhone.replaceWith(link);
       link.focus();
     });

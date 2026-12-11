@@ -170,6 +170,7 @@ p { margin: 0 0 1em; }
 .contact-list dt { color: var(--amber); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
 .contact-list dd { margin: 0; }
 .contact-list a { text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 3px; }
+.contact-list a.phone-number { text-decoration: none; }
 
 .form { background: var(--card); color: var(--ink); border-radius: var(--radius); padding: 32px; }
 .field { margin-bottom: 16px; }
