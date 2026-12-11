@@ -135,7 +135,24 @@
   // The access key is meant to be public; it can only deliver to the address it was made for.
   var FORM_KEY = "c89c7509-1e8d-489d-b993-14d494b788c1";
   var TO = "nema@linklocalsigns.com";
-  var PHONE = "(510) 812-3631";
+  // The phone number is kept in pieces and only put together when someone asks for it,
+  // so robots that read the page's text never find a number. To change it, edit DIGITS.
+  var DIGITS = ["510", "812", "3631"];
+  function phone() {
+    return { text: "(" + DIGITS[0] + ") " + DIGITS[1] + "-" + DIGITS[2], href: "tel:+1" + DIGITS.join("") };
+  }
+  var showPhone = document.getElementById("show-phone");
+  if (showPhone) {
+    showPhone.addEventListener("click", function (ev) {
+      if (ev.defaultPrevented) return; // the live editor cancels clicks while you are editing text
+      var p = phone();
+      var link = document.createElement("a");
+      link.href = p.href;
+      link.textContent = p.text;
+      showPhone.replaceWith(link);
+      link.focus();
+    });
+  }
   var form = document.getElementById("contact-form");
   var note = document.getElementById("form-note");
   if (form) {
@@ -208,7 +225,7 @@
         })
         .catch(function () {
           // Keep what they typed, and give them another way through
-          note.textContent = "Sorry, that didn't send. Please email " + TO + " or call " + PHONE + ".";
+          note.textContent = "Sorry, that didn't send. Please email " + TO + " or call " + phone().text + ".";
           note.classList.add("failed");
         })
         .then(function () {

@@ -169,7 +169,9 @@ p { margin: 0 0 1em; }
 .contact-list div { display: grid; grid-template-columns: 80px 1fr; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.14); }
 .contact-list dt { color: var(--amber); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
 .contact-list dd { margin: 0; }
-.contact-list a { text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 3px; }
+.contact-list a, .reveal { text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 3px; }
+.reveal { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; text-decoration-line: underline; cursor: pointer; }
+.reveal:hover { text-decoration-color: var(--amber); }
 
 .form { background: var(--card); color: var(--ink); border-radius: var(--radius); padding: 32px; }
 .field { margin-bottom: 16px; }
